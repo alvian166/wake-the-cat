@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 def main() -> None:
     here = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(here, "picture.jpg")
+    if not os.path.isfile(source):
+        raise SystemExit(f"entry picture missing: {source}")
     os.makedirs("/output", exist_ok=True)
     shutil.copyfile(source, "/output/entry.png")
 
